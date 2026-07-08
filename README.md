@@ -140,4 +140,4 @@ This project is intended for educational and personal learning purposes. You are
 
 ## Author
 
-Developed by **Asif**.
+Developed by **Asif Saifi**.
