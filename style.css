@@ -1,0 +1,78 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container{
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    background: linear-gradient(135deg, violet, lightblue);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 200px;
+}
+
+.app{
+    position: absolute;
+    top: 60px;
+    left: 70px;
+}
+
+.head{
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.heading{
+    color: white;
+}
+
+.notesImg{
+    width: 50px;
+}
+
+.createBtn{
+    text-align: center;
+    background-color: rgb(144, 0, 255);
+    border-radius: 25px;
+    border: none;
+    padding: 10px 17px 12px 17px;
+    display: flex;
+    align-items: center;
+    align-content: center;
+    color: white;
+    font-size: 14px;
+    gap: 5px;
+}
+
+.editImg{
+    width: 20px;
+}
+
+.note{
+    width: 350px;
+    height: 140px;
+    margin-top: 15px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.deleteImg{
+    width: 20px;
+    position: relative;
+    top: -10px;
+    left: -30px;
+}
+
+.saveImg{
+    width: 20px;
+    position: relative;
+    top: -10px;
+    left: -80px;
+}
