@@ -5,22 +5,32 @@ let container = document.querySelector('.container');
 let notesArr = []
 
 function createNote(text = ""){
+    let noteCard = document.createElement('div');
+    noteCard.classList.add('note-card');
+
     let note = document.createElement('textarea');
     note.setAttribute("placeholder", "Take notes here...")
     note.classList.add('note');
     note.value = text;
 
+    let noteActions = document.createElement('div');
+    noteActions.classList.add('note-actions');
+
     let deleteImg = document.createElement('img');
     deleteImg.src = 'images/delete.png';
     deleteImg.classList.add('deleteImg');
+    deleteImg.alt = 'Delete note';
 
     let saveImg = document.createElement('img');
     saveImg.src = "images/unchecked.png";
     saveImg.classList.add('saveImg');
+    saveImg.alt = 'Save note';
 
-    notes.appendChild(note);
-    notes.appendChild(deleteImg);
-    notes.appendChild(saveImg);
+    noteActions.appendChild(deleteImg);
+    noteActions.appendChild(saveImg);
+    noteCard.appendChild(note);
+    noteCard.appendChild(noteActions);
+    notes.appendChild(noteCard);
 
     container.scrollTop = container.scrollHeight;
     
@@ -58,9 +68,7 @@ function createNote(text = ""){
     });
 
     deleteImg.addEventListener('click', ()=>{
-        notes.removeChild(saveImg);
-        notes.removeChild(deleteImg);
-        notes.removeChild(note);
+        notes.removeChild(noteCard);
 
         notesArr = notesArr.filter(item => item.text !== note.value);
         saveData();
