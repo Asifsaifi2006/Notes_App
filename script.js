@@ -2,14 +2,14 @@ let createBtn = document.querySelector('.createBtn');
 let notes = document.querySelector('.notes');
 let container = document.querySelector('.container');
 
-let notesArr = []
+let notesArr = [];
 
-function createNote(text = ""){
+function createNote(text = "", isSaved = false) {
     let noteCard = document.createElement('div');
     noteCard.classList.add('note-card');
 
     let note = document.createElement('textarea');
-    note.setAttribute("placeholder", "Take notes here...")
+    note.setAttribute('placeholder', 'Take notes here...');
     note.classList.add('note');
     note.value = text;
 
@@ -19,12 +19,10 @@ function createNote(text = ""){
     let deleteImg = document.createElement('img');
     deleteImg.src = 'images/delete.png';
     deleteImg.classList.add('deleteImg');
-    deleteImg.alt = 'Delete note';
 
     let saveImg = document.createElement('img');
-    saveImg.src = "images/unchecked.png";
+    saveImg.src = isSaved ? 'images/checked.png' : 'images/unchecked.png';
     saveImg.classList.add('saveImg');
-    saveImg.alt = 'Save note';
 
     noteActions.appendChild(deleteImg);
     noteActions.appendChild(saveImg);
@@ -33,43 +31,39 @@ function createNote(text = ""){
     notes.appendChild(noteCard);
 
     container.scrollTop = container.scrollHeight;
-    
-    let isChecked = false;
-    saveImg.addEventListener('click', ()=>{
 
+    let isChecked = isSaved;
+
+    saveImg.addEventListener('click', () => {
         isChecked = !isChecked;
-        
-        if(isChecked){
+
+        if (isChecked) {
             saveImg.src = 'images/checked.png';
 
             let obj = {
                 text: note.value,
                 src: saveImg.src
             };
-            
-            const index = notesArr.findIndex(item => item.text === note.value)
 
-            if(index === -1){
+            const index = notesArr.findIndex(item => item.text === note.value);
+
+            if (index === -1) {
                 notesArr.push(obj);
-            }else{
+            } else {
                 notesArr[index] = obj;
             }
 
-            console.log(notesArr)
             alert('Notes Saved Successfully!');
-
-        }else{
-            saveImg.src = "images/unchecked.png";
+        } else {
+            saveImg.src = 'images/unchecked.png';
             notesArr = notesArr.filter(item => item.text !== note.value);
-            console.log(notesArr);
         }
 
         saveData();
     });
 
-    deleteImg.addEventListener('click', ()=>{
-        notes.removeChild(noteCard);
-
+    deleteImg.addEventListener('click', () => {
+        noteCard.remove();
         notesArr = notesArr.filter(item => item.text !== note.value);
         saveData();
     });
@@ -77,21 +71,18 @@ function createNote(text = ""){
 
 createBtn.addEventListener('click', () => createNote());
 
-function saveData(){
+function saveData() {
     localStorage.setItem('notes', JSON.stringify(notesArr));
 }
 
-function showData(){
-    let storedData = JSON.parse(localStorage.getItem('notes'));
-    
-    notesArr = [...storedData]
+function showData() {
+    let storedData = JSON.parse(localStorage.getItem('notes')) || [];
 
-    if(storedData){
-        storedData.forEach(data =>{
-            createNote(data.text);
-        });
-    }
-   
+    notesArr = [...storedData];
+
+    storedData.forEach(data => {
+        createNote(data.text, data.src === 'images/checked.png');
+    });
 }
 
 showData();
